@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+/* ============================================
+   澳樞 Mexus 設計系統
+   色彩：葡式瓷磚藍（科技）× 暖金橙（溫度）× 奶油白
+   ============================================ */
+@theme {
+  --font-sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --font-serif: "Noto Serif TC", "Songti TC", serif;
+
+  /* 深海军蓝 / 葡式瓷砖蓝 —— 科技、专业 */
+  --color-ink-50: #f0f7fb;
+  --color-ink-100: #deedf6;
+  --color-ink-200: #c0dcec;
+  --color-ink-300: #92bcd6;
+  --color-ink-400: #6399be;
+  --color-ink-500: #3b7ba6;
+  --color-ink-600: #2a6489;
+  --color-ink-700: #1e5175;
+  --color-ink-800: #16405e;
+  --color-ink-900: #103047;
+  --color-ink-950: #0b1f33;
+
+  /* 暖金橙 —— 温度、陪伴 */
+  --color-warm-50: #fef8ea;
+  --color-warm-100: #fdf0d5;
+  --color-warm-200: #fae0a8;
+  --color-warm-300: #f8cd72;
+  --color-warm-400: #f7b84b;
+  --color-warm-500: #f5a524;
+  --color-warm-600: #de8f0f;
+  --color-warm-700: #b8730c;
+  --color-warm-800: #8f5a0e;
+  --color-warm-900: #6b430c;
+
+  /* 页面底色 */
+  --color-cream: #faf6ef;
+  --color-paper: #fffdf9;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-cream text-ink-900 font-sans antialiased;
+}
+
+::selection {
+  background: var(--color-warm-200);
+  color: var(--color-ink-900);
+}
+
+/* ---------- 进场动画（配合 useReveal） ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ---------- Hero 小澳形象浮动 ---------- */
+@keyframes float-soft {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-14px);
+  }
+}
+
+.animate-float-soft {
+  animation: float-soft 5.5s ease-in-out infinite;
+}
+
+/* ---------- 声波圆环（呼应「聆聽」） ---------- */
+@keyframes ring-pulse {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale(1.45);
+    opacity: 0;
+  }
+}
+
+.animate-ring-pulse {
+  animation: ring-pulse 3.2s ease-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .animate-float-soft,
+  .animate-ring-pulse {
+    animation: none;
+  }
+}
