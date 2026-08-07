@@ -1,5 +1,6 @@
 export const LIVE_DEMO_URL = 'https://ponte-8k6h.onrender.com/'
 export const GITHUB_URL = 'https://github.com/ProjectMexus/ponte-intro'
+export const DEMO_REPO_URL = 'https://github.com/ProjectMexus/Ponte-Voice-Agent'
 
 export type Journey = {
   title: string
