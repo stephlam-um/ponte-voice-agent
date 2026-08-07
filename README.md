@@ -7,6 +7,14 @@
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-38bdf8.svg)](https://tailwindcss.com/)
 [![License](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
 
+![Ponte landing page](./public/ponte-background.png)
+
+> A visual preview of the Ponte product experience and Macau-inspired design system.
+
+Try the live demo: [ponte-8k6h.onrender.com](https://ponte-8k6h.onrender.com/)
+
+Explore the implementation: [Ponte landing page](https://github.com/ProjectMexus/ponte-intro) · [Ponte Voice Agent demo](https://github.com/ProjectMexus/Ponte-Voice-Agent)
+
 The official team site for **澳樞 Mexus**, featuring **聆澳 Ponte (Universal Digital Assistant)**—a voice-first AI public service platform designed to help seniors access information, make appointments, complete everyday tasks, and get assistance through a simple phone call in Cantonese.
 
 **Focus:** Digital accessibility and public services for seniors in Macau, developed for the **Social Innovation** track.
