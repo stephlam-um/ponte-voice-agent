@@ -11,6 +11,11 @@ export function useReveal<T extends HTMLElement>() {
     const el = ref.current
     if (!el) return
 
+    if (!('IntersectionObserver' in window)) {
+      el.classList.add('is-visible')
+      return
+    }
+
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
