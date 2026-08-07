@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --font-serif: "Noto Serif TC", "Songti TC", serif;
+  --color-ink-50: #f0f7fb;
+  --color-ink-100: #deedf6;
+  --color-ink-200: #c0dcec;
+  --color-ink-300: #92bcd6;
+  --color-ink-400: #6399be;
+  --color-ink-500: #3b7ba6;
+  --color-ink-600: #2a6489;
+  --color-ink-700: #1e5175;
+  --color-ink-800: #16405e;
+  --color-ink-900: #103047;
+  --color-ink-950: #0b1f33;
+  --color-warm-50: #fef8ea;
+  --color-warm-100: #fdf0d5;
+  --color-warm-200: #fae0a8;
+  --color-warm-300: #f8cd72;
+  --color-warm-400: #f7b84b;
+  --color-warm-500: #f5a524;
+  --color-warm-600: #de8f0f;
+  --color-warm-700: #b8730c;
+  --color-warm-800: #8f5a0e;
+  --color-warm-900: #6b430c;
+  --color-cream: #faf6ef;
+  --color-paper: #fffdf9;
+}
+
+html { scroll-behavior: smooth; }
+body { @apply bg-cream text-ink-900 font-sans antialiased; min-width: 320px; }
+main:focus { outline: none; }
+::selection { background: var(--color-warm-200); color: var(--color-ink-900); }
+
+a, button { touch-action: manipulation; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--color-warm-600); outline-offset: 3px; }
+.skip-link { position: fixed; left: 1rem; top: 0.75rem; z-index: 60; min-height: 44px; display: inline-flex; align-items: center; border-radius: 999px; background: var(--color-ink-950); color: var(--color-cream); padding: 0.5rem 1rem; font-size: 0.875rem; font-weight: 700; transform: translateY(-150%); transition: transform 180ms ease-out; }
+.skip-link:focus { transform: translateY(0); }
+
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1); will-change: opacity, transform; }
+.reveal.is-visible { opacity: 1; transform: translateY(0); }
+@keyframes float-soft { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
+.animate-float-soft { animation: float-soft 5.5s ease-in-out infinite; }
+@keyframes ring-pulse { 0% { transform: scale(0.85); opacity: 0.55; } 100% { transform: scale(1.45); opacity: 0; } }
+.animate-ring-pulse { animation: ring-pulse 3.2s ease-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .animate-float-soft, .animate-ring-pulse { animation: none; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
+}
